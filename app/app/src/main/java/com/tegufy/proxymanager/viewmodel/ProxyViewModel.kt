@@ -1,6 +1,7 @@
 package com.tegufy.proxymanager.viewmodel
 
 import android.app.Application
+import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import androidx.lifecycle.AndroidViewModel
@@ -12,6 +13,7 @@ import com.tegufy.proxymanager.root.IptablesManager
 import com.tegufy.proxymanager.root.ProxyTester
 import com.tegufy.proxymanager.root.RootCommand
 import com.tegufy.proxymanager.root.TestResult
+import com.tegufy.proxymanager.service.ProxyService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -189,38 +191,13 @@ class ProxyViewModel @Inject constructor(
     }
 
     private suspend fun applyConfig(config: GlobalConfig) {
-        val proxies = _uiState.value.proxies
-        val assignments = repository.getEnabledAssignments()
-        val globalProxy = proxies.find { it.id == config.globalProxyId }
-
-        iptablesManager.writeConfig(config, globalProxy, assignments, proxies)
-
-        if (config.enabled) {
-            when (config.mode) {
-                ProxyMode.SYSTEM -> globalProxy?.let { iptablesManager.setSystemProxy(it.host, it.port) }
-                ProxyMode.TPROXY -> iptablesManager.setupTProxy(config.tproxyPort)
-                ProxyMode.PER_APP -> {
-                    assignments.forEach { a ->
-                        if (a.uid > 0) iptablesManager.setupAppProxy(a.uid, config.tproxyPort)
-                    }
-                }
-                ProxyMode.DISABLED -> {
-                    iptablesManager.clearSystemProxy()
-                    iptablesManager.teardownTProxy()
-                    assignments.forEach { a ->
-                        if (a.uid > 0) iptablesManager.teardownAppProxy(a.uid)
-                    }
-                }
-            }
-        } else {
-            iptablesManager.clearSystemProxy()
-            iptablesManager.teardownTProxy()
-            assignments.forEach { a ->
-                if (a.uid > 0) iptablesManager.teardownAppProxy(a.uid)
-            }
+        repository.saveGlobalConfig(config)
+        // Delegate all proxy logic to ProxyService (handles forwarder + iptables)
+        val ctx = getApplication<Application>()
+        val intent = Intent(ctx, ProxyService::class.java).apply {
+            action = ProxyService.ACTION_APPLY
         }
-
-        iptablesManager.reloadMagiskService()
+        ctx.startForegroundService(intent)
     }
 
     // ── Per-app proxy ───────────────────────────────────────────────────────

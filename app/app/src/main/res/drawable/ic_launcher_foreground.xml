@@ -4,88 +4,148 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Outer glow ring -->
+    <!-- Background fill (safe zone) -->
     <path
-        android:pathData="M54,10 m-44,0 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0"
-        android:fillColor="#0d1b2a"
-        android:strokeColor="#00e5ff"
-        android:strokeWidth="0.6"
-        android:strokeAlpha="0.3"/>
+        android:pathData="M0,0 L108,0 L108,108 L0,108 Z"
+        android:fillColor="#0A0C14"/>
 
-    <!-- Shield body -->
+    <!-- Dashed outer circle -->
     <path
-        android:pathData="M54,16 L82,27 L82,56 Q82,78 54,90 Q26,78 26,56 L26,27 Z"
-        android:fillColor="#0d1b2a"
-        android:strokeColor="#00e5ff"
-        android:strokeWidth="1.5"
+        android:pathData="M54,10 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="0.6"
+        android:strokeAlpha="0.35"
+        android:fillColor="#00000000"
+        android:strokeLineCap="round"/>
+
+    <!-- Shield fill -->
+    <path
+        android:pathData="M54,18 L76,26 L76,52 Q76,70 54,80 Q32,70 32,52 L32,26 Z"
+        android:fillColor="#0D1B2A"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1.2"
         android:strokeAlpha="0.9"/>
 
-    <!-- Shield inner highlight top -->
+    <!-- Shield inner glow line -->
     <path
-        android:pathData="M54,20 L78,30 L78,56 Q78,74 54,85"
-        android:strokeColor="#00e5ff"
-        android:strokeWidth="0.5"
-        android:strokeAlpha="0.2"
+        android:pathData="M54,21 L73,28 L73,52 Q73,68 54,77"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="0.4"
+        android:strokeAlpha="0.25"
         android:fillColor="#00000000"/>
 
-    <!-- T letter - vertical bar -->
+    <!-- Pink network dots -->
     <path
-        android:pathData="M51,36 L51,68"
-        android:strokeColor="#00e5ff"
-        android:strokeWidth="5"
-        android:strokeLineCap="round"/>
+        android:pathData="M33,38 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"
+        android:fillColor="#FF2D78"/>
+    <path
+        android:pathData="M75,38 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"
+        android:fillColor="#FF2D78"/>
+    <!-- Lines from dots to robot -->
+    <path
+        android:pathData="M37,38 L44,42"
+        android:strokeColor="#FF2D78"
+        android:strokeWidth="0.8"
+        android:strokeAlpha="0.6"/>
+    <path
+        android:pathData="M71,38 L64,42"
+        android:strokeColor="#FF2D78"
+        android:strokeWidth="0.8"
+        android:strokeAlpha="0.6"/>
 
-    <!-- T letter - horizontal bar -->
+    <!-- Antennas -->
     <path
-        android:pathData="M38,36 L70,36"
-        android:strokeColor="#00e5ff"
-        android:strokeWidth="5"
+        android:pathData="M48,36 L44,28"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1.8"
         android:strokeLineCap="round"/>
+    <path
+        android:pathData="M60,36 L64,28"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"/>
+    <!-- Antenna tips -->
+    <path
+        android:pathData="M44,27 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"
+        android:fillColor="#00E5FF"/>
+    <path
+        android:pathData="M64,27 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"
+        android:fillColor="#00E5FF"/>
 
-    <!-- Proxy routing arrows below T -->
-    <!-- Left arrow line -->
+    <!-- Head -->
     <path
-        android:pathData="M34,76 L46,76"
-        android:strokeColor="#ff4081"
-        android:strokeWidth="2"
+        android:pathData="M44,36 Q44,30 54,30 Q64,30 64,36 L64,48 Q64,54 54,54 Q44,54 44,48 Z"
+        android:fillColor="#00D4E8"/>
+
+    <!-- Eyes -->
+    <path
+        android:pathData="M50,42 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+        android:fillColor="#0A0C14"/>
+    <path
+        android:pathData="M58,42 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+        android:fillColor="#0A0C14"/>
+
+    <!-- Arms -->
+    <path
+        android:pathData="M36,56 Q32,56 32,60 L32,70 Q32,74 36,74 L44,74 L44,56 Z"
+        android:fillColor="#00D4E8"/>
+    <path
+        android:pathData="M64,56 L64,74 L72,74 Q76,74 76,70 L76,60 Q76,56 72,56 Z"
+        android:fillColor="#00D4E8"/>
+
+    <!-- Body -->
+    <path
+        android:pathData="M44,54 L44,76 Q44,78 46,78 L62,78 Q64,78 64,76 L64,54 Z"
+        android:fillColor="#00D4E8"/>
+
+    <!-- Proxy icon on body: arrows + center node -->
+    <path
+        android:pathData="M47,65 L52,65"
+        android:strokeColor="#0A0C14"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"/>
-    <!-- Left arrowhead -->
     <path
-        android:pathData="M43,73 L46,76 L43,79"
-        android:strokeColor="#ff4081"
-        android:strokeWidth="2"
+        android:pathData="M50,62 L53,65 L50,68"
+        android:strokeColor="#0A0C14"
+        android:strokeWidth="1.2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:fillColor="#00000000"/>
-
-    <!-- Center dot -->
     <path
-        android:pathData="M54,76 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
-        android:fillColor="#00e5ff"/>
-
-    <!-- Right arrow line -->
-    <path
-        android:pathData="M62,76 L74,76"
-        android:strokeColor="#ff4081"
-        android:strokeWidth="2"
+        android:pathData="M56,65 L61,65"
+        android:strokeColor="#0A0C14"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"/>
-    <!-- Right arrowhead -->
     <path
-        android:pathData="M71,73 L74,76 L71,79"
-        android:strokeColor="#ff4081"
-        android:strokeWidth="2"
+        android:pathData="M58,62 L55,65 L58,68"
+        android:strokeColor="#0A0C14"
+        android:strokeWidth="1.2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:fillColor="#00000000"/>
+    <!-- Center node -->
+    <path
+        android:pathData="M54,65 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0"
+        android:fillColor="#0A0C14"/>
+    <path
+        android:pathData="M54,65 m-1,0 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0"
+        android:fillColor="#FF2D78"/>
+    <!-- Vertical line down -->
+    <path
+        android:pathData="M54,67 L54,72"
+        android:strokeColor="#0A0C14"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"/>
+    <path
+        android:pathData="M54,73 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0"
+        android:fillColor="#FF2D78"/>
 
-    <!-- Corner accent dots -->
+    <!-- Legs -->
     <path
-        android:pathData="M30,30 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"
-        android:fillColor="#ff4081"
-        android:fillAlpha="0.7"/>
+        android:pathData="M46,78 L46,88 Q46,91 49,91 L52,91 Q55,91 55,88 L55,78 Z"
+        android:fillColor="#00D4E8"/>
     <path
-        android:pathData="M78,30 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"
-        android:fillColor="#ff4081"
-        android:fillAlpha="0.7"/>
+        android:pathData="M53,78 L53,88 Q53,91 56,91 L59,91 Q62,91 62,88 L62,78 Z"
+        android:fillColor="#00D4E8"/>
 
 </vector>

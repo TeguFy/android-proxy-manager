@@ -66,7 +66,9 @@ class ProxyService : Service() {
         if (config.enabled) {
             when (config.mode) {
                 ProxyMode.SYSTEM -> {
-                    globalProxy?.let { iptablesManager.setSystemProxy(it.host, it.port) }
+                    // Start local forwarder that adds auth, then point system proxy at it
+                    startForwarder(config.tproxyPort, globalProxy)
+                    iptablesManager.setSystemProxy("127.0.0.1", config.tproxyPort)
                 }
                 ProxyMode.TPROXY -> {
                     iptablesManager.setupTProxy(config.tproxyPort)
