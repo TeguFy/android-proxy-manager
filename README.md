@@ -1,8 +1,46 @@
-# Android Proxy Manager (Rooted)
+<div align="center">
 
-Quản lý proxy toàn diện cho Android rooted: system-wide, per-app, CLI/Intent API.
+<img src="logo.svg" width="160" alt="Android Proxy Manager Logo"/>
 
-## Architecture
+# Android Proxy Manager
+
+**System-wide & per-app proxy management for rooted Android**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-00f5ff.svg?style=flat-square)](LICENSE)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84.svg?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
+[![Magisk](https://img.shields.io/badge/Magisk-20.4%2B-00b0ff.svg?style=flat-square)](https://github.com/topjohnwu/Magisk)
+[![LSPosed](https://img.shields.io/badge/LSPosed-supported-ff006e.svg?style=flat-square)](https://github.com/LSPosed/LSPosed)
+[![API](https://img.shields.io/badge/API-26%2B-orange.svg?style=flat-square)](https://android-arsenal.com/api?level=26)
+
+*Route any app through any proxy — HTTP, SOCKS, transparent TPROXY — without touching app code.*
+
+</div>
+
+---
+
+## ✨ Features
+
+| Feature | Method | Layer |
+|---------|--------|-------|
+| 🌐 System-wide HTTP proxy | `Settings.Global.HTTP_PROXY` | Magisk (root) |
+| 🔀 Transparent proxy (all TCP) | `iptables TPROXY` | Magisk (root) |
+| 📱 Per-app proxy (iptables) | `iptables -m owner --uid-owner` | Magisk (root) |
+| 🪝 Per-app proxy (hook) | OkHttp / ProxySelector hooks | LSPosed |
+| 🗄️ Proxy profile management | Room DB | App |
+| 🧪 Proxy connectivity test | OkHttp direct test | App |
+| ⚡ CLI / Intent API | BroadcastReceiver | App |
+| 🔁 Auto-restore on boot | BootReceiver + Foreground Service | App |
+
+## 🔧 Proxy Modes
+
+```
+SYSTEM   →  Settings.Global.HTTP_PROXY     (HTTP/HTTPS, most apps)
+TPROXY   →  iptables PREROUTING TPROXY     (all TCP, transparent)
+PER_APP  →  iptables OUTPUT MARK per UID   (selected apps only)
+         +  LSPosed hooks (OkHttp, ProxySelector, WebView)
+```
+
+## 🏗️ Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -42,55 +80,47 @@ Quản lý proxy toàn diện cho Android rooted: system-wide, per-app, CLI/Inte
 └─────────────────────┘
 ```
 
-## Features
+## 📦 Installation
 
-| Feature | Method | Layer |
-|---------|--------|-------|
-| System-wide HTTP proxy | `Settings.Global.HTTP_PROXY` | Magisk (root) |
-| Transparent proxy (all TCP) | `iptables TPROXY` | Magisk (root) |
-| Per-app proxy (iptables) | `iptables -m owner --uid-owner` | Magisk (root) |
-| Per-app proxy (hook) | OkHttp/ProxySelector hooks | LSPosed |
-| Proxy list management | Room DB | App |
-| Proxy testing | OkHttp direct test | App |
-| CLI/Intent API | BroadcastReceiver | App |
+### Prerequisites
 
-## Proxy Modes
+- Rooted Android 8.0+ with **Magisk 20.4+**
+- **LSPosed** installed (for per-app hook mode)
+- ADB or Android Studio for sideloading
 
-- **SYSTEM** — Sets `Settings.Global.HTTP_PROXY` (affects HTTP/HTTPS in most apps)
-- **TPROXY** — iptables transparent proxy (all TCP, requires local proxy listener)
-- **PER_APP** — Per-UID iptables rules + LSPosed hooks
+### 1. Flash Magisk Module
 
-## Installation
-
-### 1. Magisk Module
 ```bash
-# Zip the magisk-module directory
 cd magisk-module
 zip -r proxy-manager-magisk.zip .
-# Flash via Magisk Manager
+# Flash via Magisk Manager → Modules → Install from storage
 ```
 
-### 2. Android App (includes LSPosed module)
+### 2. Install App (includes LSPosed module)
+
 ```bash
 cd app
 ./gradlew assembleDebug
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### 3. LSPosed Setup
-1. Open LSPosed Manager
+### 3. Enable LSPosed Module
+
+1. Open **LSPosed Manager**
 2. Enable **Proxy Manager** module
 3. Select target apps in scope
 4. Reboot or force-stop target apps
 
-## CLI / Intent API
+## ⚡ CLI / Intent API
+
+Control the proxy from ADB or any automation tool:
 
 ```bash
-# Set global proxy (HTTP mode)
+# Set global proxy — HTTP mode
 adb shell am broadcast -a com.proxymanager.SET_GLOBAL_PROXY \
     --es host "1.2.3.4" --ei port 8080 --es mode "SYSTEM"
 
-# Set global proxy (TPROXY mode)
+# Set global proxy — transparent TPROXY mode
 adb shell am broadcast -a com.proxymanager.SET_GLOBAL_PROXY \
     --es host "1.2.3.4" --ei port 8080 --es mode "TPROXY"
 
@@ -112,7 +142,7 @@ adb shell am broadcast -a com.proxymanager.TOGGLE_PROXY
 adb shell am broadcast -a com.proxymanager.RELOAD_CONFIG
 ```
 
-## Config File
+## 🗂️ Config File
 
 Shared config at `/data/local/proxy-manager/config.json`:
 
@@ -134,7 +164,7 @@ Shared config at `/data/local/proxy-manager/config.json`:
 }
 ```
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 android-proxy-rooted/
@@ -159,15 +189,17 @@ android-proxy-rooted/
             └── di/             # Hilt modules
 ```
 
-## Requirements
+## 🔒 Security Notes
 
-- Android 8.0+ (API 26+)
-- Magisk 20.4+
-- LSPosed (for per-app hook mode)
-- Root access granted to ProxyManager app
+- `com.proxymanager.CONTROL` permission is `signature|privileged` — only same-signed or system apps can send control intents
+- ADB shell (`adb shell`) bypasses this for testing/automation
+- Config at `/data/local/proxy-manager/` must be readable by LSPosed hooks running in other app processes
+- See [SECURITY.md](SECURITY.md) for vulnerability reporting
 
-## Security Notes
+## 🤝 Contributing
 
-- The `com.proxymanager.CONTROL` permission is `signature|privileged` — only apps signed with the same key or system apps can send control intents
-- For ADB usage (testing/automation), use `adb shell` which runs as shell user with broadcast permissions
-- Config file at `/data/local/proxy-manager/` is world-readable (needed for LSPosed hooks running in other app processes)
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a PR.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Android Proxy Manager Contributors

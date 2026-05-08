@@ -1,0 +1,120 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Shield background shape -->
+    <path
+        android:pathData="M54,14 L80,24 L80,54 Q80,76 54,86 Q28,76 28,54 L28,24 Z"
+        android:fillColor="#1a1a2e"
+        android:strokeColor="#00f5ff"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.6"/>
+
+    <!-- Android robot: antennas -->
+    <path
+        android:pathData="M46,32 L41,24"
+        android:strokeColor="#00f5ff"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"/>
+    <path
+        android:pathData="M62,32 L67,24"
+        android:strokeColor="#00f5ff"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"/>
+
+    <!-- Antenna tips -->
+    <path
+        android:pathData="M40,22 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+        android:fillColor="#00f5ff"/>
+    <path
+        android:pathData="M68,22 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+        android:fillColor="#00f5ff"/>
+
+    <!-- Android head -->
+    <path
+        android:pathData="M44,32 Q44,26 54,26 Q64,26 64,32 L64,46 Q64,52 54,52 Q44,52 44,46 Z"
+        android:fillColor="#00c8d4"/>
+
+    <!-- Eyes -->
+    <path
+        android:pathData="M49,39 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"
+        android:fillColor="#0a0a0f"/>
+    <path
+        android:pathData="M59,39 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"
+        android:fillColor="#0a0a0f"/>
+    <!-- Eye glow -->
+    <path
+        android:pathData="M49,39 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0"
+        android:fillColor="#00f5ff"/>
+    <path
+        android:pathData="M59,39 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0"
+        android:fillColor="#00f5ff"/>
+
+    <!-- Body -->
+    <path
+        android:pathData="M42,54 L42,72 Q42,76 46,76 L62,76 Q66,76 66,72 L66,54 Z"
+        android:fillColor="#00c8d4"/>
+
+    <!-- Body proxy routing icon -->
+    <!-- Left arrow -->
+    <path
+        android:pathData="M46,63 L52,63 M50,60 L52,63 L50,66"
+        android:strokeColor="#0a0a0f"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+    <!-- Right arrow -->
+    <path
+        android:pathData="M56,63 L62,63 M58,60 L56,63 L58,66"
+        android:strokeColor="#0a0a0f"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+    <!-- Center node -->
+    <path
+        android:pathData="M54,63 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"
+        android:fillColor="#0a0a0f"/>
+    <path
+        android:pathData="M54,63 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0"
+        android:fillColor="#ff006e"/>
+
+    <!-- Arms -->
+    <path
+        android:pathData="M36,54 Q32,54 32,58 L32,70 Q32,74 36,74 L42,74 L42,54 Z"
+        android:fillColor="#00c8d4"/>
+    <path
+        android:pathData="M66,54 L66,74 L72,74 Q76,74 76,70 L76,58 Q76,54 72,54 Z"
+        android:fillColor="#00c8d4"/>
+
+    <!-- Legs -->
+    <path
+        android:pathData="M44,76 L44,88 Q44,92 48,92 L52,92 Q56,92 56,88 L56,76 Z"
+        android:fillColor="#00c8d4"/>
+    <path
+        android:pathData="M56,76 L56,88 Q56,92 60,92 L64,92 Q68,92 68,88 L68,76 Z"
+        android:fillColor="#00c8d4"/>
+
+    <!-- Network nodes -->
+    <path
+        android:pathData="M30,36 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+        android:fillColor="#ff006e"
+        android:fillAlpha="0.8"/>
+    <path
+        android:pathData="M78,36 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+        android:fillColor="#ff006e"
+        android:fillAlpha="0.8"/>
+    <!-- Connection lines to nodes -->
+    <path
+        android:pathData="M33,37 L42,42"
+        android:strokeColor="#ff006e"
+        android:strokeWidth="0.8"
+        android:strokeAlpha="0.5"/>
+    <path
+        android:pathData="M75,37 L66,42"
+        android:strokeColor="#ff006e"
+        android:strokeWidth="0.8"
+        android:strokeAlpha="0.5"/>
+
+</vector>

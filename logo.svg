@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Glow filters -->
+    <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="outer-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <radialGradient id="bg-grad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </radialGradient>
+    <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#ff006e" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="android-grad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="100%" stop-color="#00c8d4"/>
+    </linearGradient>
+    <linearGradient id="text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ff006e"/>
+    </linearGradient>
+    <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="100%" stop-color="#ff006e"/>
+    </linearGradient>
+
+    <!-- Clip -->
+    <clipPath id="hex-clip">
+      <polygon points="256,60 380,128 380,264 256,332 132,264 132,128"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="48" fill="url(#bg-grad)"/>
+
+  <!-- Subtle grid lines -->
+  <g opacity="0.06" stroke="#00f5ff" stroke-width="0.5">
+    <line x1="0" y1="128" x2="512" y2="128"/>
+    <line x1="0" y1="256" x2="512" y2="256"/>
+    <line x1="0" y1="384" x2="512" y2="384"/>
+    <line x1="128" y1="0" x2="128" y2="512"/>
+    <line x1="256" y1="0" x2="256" y2="512"/>
+    <line x1="384" y1="0" x2="384" y2="512"/>
+  </g>
+
+  <!-- Diagonal accent lines -->
+  <g opacity="0.04" stroke="#00f5ff" stroke-width="0.8">
+    <line x1="0" y1="512" x2="512" y2="0"/>
+    <line x1="-64" y1="512" x2="448" y2="0"/>
+    <line x1="64" y1="512" x2="576" y2="0"/>
+  </g>
+
+  <!-- Outer decorative ring (dashed) -->
+  <circle cx="256" cy="220" r="168" fill="none" stroke="url(#ring-grad)" stroke-width="1" stroke-dasharray="6 4" opacity="0.3"/>
+
+  <!-- Shield shape (background) -->
+  <path d="M256,72 L356,112 L356,220 Q356,300 256,340 Q156,300 156,220 L156,112 Z"
+        fill="url(#shield-grad)" stroke="#00f5ff" stroke-width="1.5" stroke-opacity="0.4"/>
+
+  <!-- Shield inner glow -->
+  <path d="M256,88 L344,122 L344,220 Q344,288 256,322 Q168,288 168,220 L168,122 Z"
+        fill="none" stroke="#00f5ff" stroke-width="0.8" stroke-opacity="0.2" filter="url(#glow-soft)"/>
+
+  <!-- ===== ANDROID ROBOT ===== -->
+  <!-- Antenna left -->
+  <line x1="228" y1="138" x2="214" y2="118" stroke="#00f5ff" stroke-width="3" stroke-linecap="round" filter="url(#glow-soft)"/>
+  <circle cx="212" cy="115" r="4" fill="#00f5ff" filter="url(#glow-cyan)"/>
+  <!-- Antenna right -->
+  <line x1="284" y1="138" x2="298" y2="118" stroke="#00f5ff" stroke-width="3" stroke-linecap="round" filter="url(#glow-soft)"/>
+  <circle cx="300" cy="115" r="4" fill="#00f5ff" filter="url(#glow-cyan)"/>
+
+  <!-- Head -->
+  <rect x="218" y="138" width="76" height="52" rx="26" fill="url(#android-grad)" filter="url(#glow-soft)"/>
+  <!-- Eyes -->
+  <circle cx="240" cy="164" r="5" fill="#050508"/>
+  <circle cx="272" cy="164" r="5" fill="#050508"/>
+  <!-- Eye glow dots -->
+  <circle cx="240" cy="164" r="2.5" fill="#00f5ff" opacity="0.9"/>
+  <circle cx="272" cy="164" r="2.5" fill="#00f5ff" opacity="0.9"/>
+
+  <!-- Body -->
+  <rect x="210" y="198" width="92" height="68" rx="10" fill="url(#android-grad)" filter="url(#glow-soft)"/>
+
+  <!-- Body detail: proxy routing lines -->
+  <g stroke="#050508" stroke-width="1.5" opacity="0.7">
+    <!-- Left arrow -->
+    <line x1="224" y1="225" x2="248" y2="225"/>
+    <polyline points="242,219 248,225 242,231" fill="none"/>
+    <!-- Right arrow -->
+    <line x1="264" y1="225" x2="288" y2="225"/>
+    <polyline points="270,219 264,225 270,231" fill="none"/>
+    <!-- Center node -->
+    <circle cx="256" cy="225" r="5" fill="#050508" stroke="none"/>
+    <circle cx="256" cy="225" r="2" fill="#00f5ff" stroke="none" opacity="0.9"/>
+    <!-- Bottom line -->
+    <line x1="256" y1="230" x2="256" y2="248"/>
+    <circle cx="256" cy="251" r="3" fill="#050508" stroke="none"/>
+    <circle cx="256" cy="251" r="1.5" fill="#ff006e" stroke="none" opacity="0.9"/>
+  </g>
+
+  <!-- Left arm -->
+  <rect x="192" y="200" width="16" height="52" rx="8" fill="url(#android-grad)" filter="url(#glow-soft)"/>
+  <!-- Right arm -->
+  <rect x="304" y="200" width="16" height="52" rx="8" fill="url(#android-grad)" filter="url(#glow-soft)"/>
+
+  <!-- Left leg -->
+  <rect x="222" y="268" width="22" height="40" rx="10" fill="url(#android-grad)" filter="url(#glow-soft)"/>
+  <!-- Right leg -->
+  <rect x="268" y="268" width="22" height="40" rx="10" fill="url(#android-grad)" filter="url(#glow-soft)"/>
+
+  <!-- Network nodes around the shield -->
+  <!-- Node top-left -->
+  <circle cx="172" cy="148" r="5" fill="#ff006e" filter="url(#glow-magenta)" opacity="0.8"/>
+  <line x1="177" y1="150" x2="210" y2="162" stroke="#ff006e" stroke-width="0.8" opacity="0.4"/>
+  <!-- Node top-right -->
+  <circle cx="340" cy="148" r="5" fill="#ff006e" filter="url(#glow-magenta)" opacity="0.8"/>
+  <line x1="335" y1="150" x2="302" y2="162" stroke="#ff006e" stroke-width="0.8" opacity="0.4"/>
+  <!-- Node bottom-left -->
+  <circle cx="178" cy="290" r="4" fill="#00f5ff" filter="url(#glow-cyan)" opacity="0.6"/>
+  <line x1="182" y1="288" x2="210" y2="270" stroke="#00f5ff" stroke-width="0.8" opacity="0.3"/>
+  <!-- Node bottom-right -->
+  <circle cx="334" cy="290" r="4" fill="#00f5ff" filter="url(#glow-cyan)" opacity="0.6"/>
+  <line x1="330" y1="288" x2="302" y2="270" stroke="#00f5ff" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- ===== WORDMARK ===== -->
+  <!-- "ANDROID PROXY" text using path-based approach with tspan -->
+  <text x="256" y="378"
+        font-family="'Courier New', 'Lucida Console', monospace"
+        font-size="28"
+        font-weight="700"
+        letter-spacing="8"
+        text-anchor="middle"
+        fill="url(#text-grad)"
+        filter="url(#glow-soft)">ANDROID</text>
+
+  <text x="256" y="410"
+        font-family="'Courier New', 'Lucida Console', monospace"
+        font-size="22"
+        font-weight="400"
+        letter-spacing="12"
+        text-anchor="middle"
+        fill="#00f5ff"
+        opacity="0.75">PROXY</text>
+
+  <!-- Separator line under wordmark -->
+  <line x1="156" y1="422" x2="356" y2="422" stroke="url(#ring-grad)" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- "MANAGER" subtitle -->
+  <text x="256" y="440"
+        font-family="'Courier New', 'Lucida Console', monospace"
+        font-size="11"
+        font-weight="400"
+        letter-spacing="6"
+        text-anchor="middle"
+        fill="#ffffff"
+        opacity="0.3">MANAGER</text>
+
+  <!-- Corner decorations -->
+  <g stroke="#00f5ff" stroke-width="1.2" opacity="0.25" fill="none">
+    <!-- Top-left corner -->
+    <polyline points="24,44 24,24 44,24"/>
+    <!-- Top-right corner -->
+    <polyline points="468,24 488,24 488,44"/>
+    <!-- Bottom-left corner -->
+    <polyline points="24,468 24,488 44,488"/>
+    <!-- Bottom-right corner -->
+    <polyline points="468,488 488,488 488,468"/>
+  </g>
+
+  <!-- Version tag -->
+  <text x="488" y="500"
+        font-family="'Courier New', monospace"
+        font-size="9"
+        text-anchor="end"
+        fill="#00f5ff"
+        opacity="0.2">v1.0</text>
+</svg>
