@@ -26,7 +26,7 @@ data class IpCheckResult(
 @Singleton
 class IpChecker @Inject constructor() {
 
-    private val IP_CHECK_URL = "https://api64.ipify.org?format=json"
+    private val IP_CHECK_URL = "https://ipinfo.io/json"
     private val IP_REGEX = Regex("\"ip\"\\s*:\\s*\"([^\"]+)\"")
 
     suspend fun check(proxyHost: String, proxyPort: Int, proxyType: Proxy.Type): IpCheckResult =

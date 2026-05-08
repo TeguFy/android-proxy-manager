@@ -46,7 +46,6 @@ fun SettingsScreen(viewModel: ProxyViewModel, onBack: () -> Unit) {
                     Spacer(Modifier.height(8.dp))
                     StatusRow("Root Access", state.isRootAvailable)
                     StatusRow("Magisk Module", state.isMagiskServiceRunning)
-                    StatusRow("LSPosed Active", false) // TODO: detect
                 }
             }
 
@@ -107,20 +106,18 @@ fun SettingsScreen(viewModel: ProxyViewModel, onBack: () -> Unit) {
                 }
             }
 
-            // LSPosed scope info
+            // Magisk module info
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("LSPosed Setup", style = MaterialTheme.typography.titleSmall,
+                    Text("Magisk Setup", style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "1. Install this APK\n" +
-                        "2. Open LSPosed Manager\n" +
-                        "3. Enable 'Proxy Manager' module\n" +
-                        "4. Select target apps in scope\n" +
-                        "5. Reboot or force-stop target apps\n\n" +
-                        "The module hooks OkHttp, HttpURLConnection, and ProxySelector " +
-                        "to redirect traffic through configured proxies.",
+                        "1. Install the Magisk module (ProxyManager.zip)\n" +
+                        "2. Reboot device\n" +
+                        "3. Open app and configure proxy settings\n\n" +
+                        "The Magisk module uses iptables/nftables to redirect " +
+                        "traffic transparently through configured proxies.",
                         style = MaterialTheme.typography.bodySmall
                     )
                 }

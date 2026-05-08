@@ -1,5 +1,6 @@
 package com.tegufy.proxymanager.root
 
+import android.util.Log
 import com.tegufy.proxymanager.data.ProxyEntity
 import com.tegufy.proxymanager.data.ProxyType
 import kotlinx.coroutines.Dispatchers
@@ -23,9 +24,9 @@ data class TestResult(
 class ProxyTester @Inject constructor() {
 
     private val TEST_URLS = listOf(
-        "http://connectivitycheck.gstatic.com/generate_204",
-        "http://www.gstatic.com/generate_204",
-        "http://clients3.google.com/generate_204"
+        "https://connectivitycheck.gstatic.com/generate_204",
+        "https://www.gstatic.com/generate_204",
+        "https://clients3.google.com/generate_204"
     )
 
     suspend fun testProxy(proxy: ProxyEntity): TestResult = withContext(Dispatchers.IO) {
@@ -68,6 +69,7 @@ class ProxyTester @Inject constructor() {
                         }
                     }
                 } catch (e: Exception) {
+                    Log.w("ProxyTester", "URL $url failed: ${e.javaClass.simpleName}: ${e.message}")
                     continue
                 }
             }
@@ -82,7 +84,7 @@ class ProxyTester @Inject constructor() {
     private fun getExternalIp(client: OkHttpClient): String? {
         return try {
             val request = Request.Builder()
-                .url("https://api64.ipify.org?format=json")
+                .url("https://ipinfo.io/json")
                 .build()
             client.newCall(request).execute().use { r ->
                 val body = r.body?.string()?.trim() ?: return null

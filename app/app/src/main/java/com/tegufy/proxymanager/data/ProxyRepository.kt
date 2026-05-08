@@ -99,7 +99,7 @@ class ProxyRepository @Inject constructor(
         }
     }
 
-    // ── Shared config file (for Magisk service + LSPosed) ───────────────────
+    // ── Shared config file (for Magisk service) ──────────────────────────────
 
     fun writeSharedConfig(config: GlobalConfig, proxies: List<ProxyEntity>, assignments: List<AppProxyAssignment>) {
         val configDir = java.io.File("/data/local/proxy-manager")

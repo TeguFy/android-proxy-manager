@@ -126,7 +126,7 @@ class IptablesManager @Inject constructor() {
         return result.success
     }
 
-    // ── Config file (shared with Magisk service + LSPosed) ───────────────────
+    // ── Config file (shared with Magisk service) ─────────────────────────────
 
     suspend fun writeConfig(
         config: GlobalConfig,
