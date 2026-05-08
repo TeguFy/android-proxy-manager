@@ -1,4 +1,4 @@
-package com.proxymanager.service
+package com.tegufy.proxymanager.service
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -10,30 +10,30 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
-import com.proxymanager.data.ProxyRepository
-import com.proxymanager.data.ProxyMode
-import com.proxymanager.data.GlobalConfig
-import com.proxymanager.root.IptablesManager
+import com.tegufy.proxymanager.data.ProxyRepository
+import com.tegufy.proxymanager.data.ProxyMode
+import com.tegufy.proxymanager.data.GlobalConfig
+import com.tegufy.proxymanager.root.IptablesManager
 import javax.inject.Inject
 
 /**
  * Intent/CLI API receiver.
  *
  * Usage via ADB:
- *   adb shell am broadcast -a com.proxymanager.SET_GLOBAL_PROXY \
+ *   adb shell am broadcast -a com.tegufy.proxymanager.SET_GLOBAL_PROXY \
  *       --es host "1.2.3.4" --ei port 8080 --es type "HTTP"
  *
- *   adb shell am broadcast -a com.proxymanager.CLEAR_GLOBAL_PROXY
+ *   adb shell am broadcast -a com.tegufy.proxymanager.CLEAR_GLOBAL_PROXY
  *
- *   adb shell am broadcast -a com.proxymanager.SET_APP_PROXY \
+ *   adb shell am broadcast -a com.tegufy.proxymanager.SET_APP_PROXY \
  *       --es package "com.example.app" --el proxy_id 1
  *
- *   adb shell am broadcast -a com.proxymanager.CLEAR_APP_PROXY \
+ *   adb shell am broadcast -a com.tegufy.proxymanager.CLEAR_APP_PROXY \
  *       --es package "com.example.app"
  *
- *   adb shell am broadcast -a com.proxymanager.TOGGLE_PROXY
+ *   adb shell am broadcast -a com.tegufy.proxymanager.TOGGLE_PROXY
  *
- *   adb shell am broadcast -a com.proxymanager.RELOAD_CONFIG
+ *   adb shell am broadcast -a com.tegufy.proxymanager.RELOAD_CONFIG
  */
 @AndroidEntryPoint
 class IntentReceiver : BroadcastReceiver() {
@@ -44,13 +44,13 @@ class IntentReceiver : BroadcastReceiver() {
     private val scope = CoroutineScope(Dispatchers.IO)
 
     companion object {
-        const val ACTION_SET_GLOBAL = "com.proxymanager.SET_GLOBAL_PROXY"
-        const val ACTION_CLEAR_GLOBAL = "com.proxymanager.CLEAR_GLOBAL_PROXY"
-        const val ACTION_SET_APP = "com.proxymanager.SET_APP_PROXY"
-        const val ACTION_CLEAR_APP = "com.proxymanager.CLEAR_APP_PROXY"
-        const val ACTION_TOGGLE = "com.proxymanager.TOGGLE_PROXY"
-        const val ACTION_GET_STATUS = "com.proxymanager.GET_STATUS"
-        const val ACTION_RELOAD = "com.proxymanager.RELOAD_CONFIG"
+        const val ACTION_SET_GLOBAL = "com.tegufy.proxymanager.SET_GLOBAL_PROXY"
+        const val ACTION_CLEAR_GLOBAL = "com.tegufy.proxymanager.CLEAR_GLOBAL_PROXY"
+        const val ACTION_SET_APP = "com.tegufy.proxymanager.SET_APP_PROXY"
+        const val ACTION_CLEAR_APP = "com.tegufy.proxymanager.CLEAR_APP_PROXY"
+        const val ACTION_TOGGLE = "com.tegufy.proxymanager.TOGGLE_PROXY"
+        const val ACTION_GET_STATUS = "com.tegufy.proxymanager.GET_STATUS"
+        const val ACTION_RELOAD = "com.tegufy.proxymanager.RELOAD_CONFIG"
 
         // Extras
         const val EXTRA_HOST = "host"
@@ -92,7 +92,7 @@ class IntentReceiver : BroadcastReceiver() {
 
         // Add or find proxy
         val proxyId = repository.addProxy(
-            com.proxymanager.data.ProxyEntity(
+            com.tegufy.proxymanager.data.ProxyEntity(
                 name = "CLI $host:$port",
                 host = host,
                 port = port

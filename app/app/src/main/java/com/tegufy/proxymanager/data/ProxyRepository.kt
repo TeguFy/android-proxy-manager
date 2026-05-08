@@ -1,4 +1,4 @@
-package com.proxymanager.data
+package com.tegufy.proxymanager.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.*

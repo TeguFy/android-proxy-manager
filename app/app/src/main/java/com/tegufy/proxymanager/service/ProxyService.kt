@@ -1,15 +1,15 @@
-package com.proxymanager.service
+package com.tegufy.proxymanager.service
 
 import android.app.*
 import android.content.Intent
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
-import com.proxymanager.MainActivity
-import com.proxymanager.R
-import com.proxymanager.data.GlobalConfig
-import com.proxymanager.data.ProxyMode
-import com.proxymanager.data.ProxyRepository
-import com.proxymanager.root.IptablesManager
+import com.tegufy.proxymanager.MainActivity
+import com.tegufy.proxymanager.R
+import com.tegufy.proxymanager.data.GlobalConfig
+import com.tegufy.proxymanager.data.ProxyMode
+import com.tegufy.proxymanager.data.ProxyRepository
+import com.tegufy.proxymanager.root.IptablesManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
@@ -22,12 +22,13 @@ class ProxyService : Service() {
     @Inject lateinit var iptablesManager: IptablesManager
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+    private var tproxyForwarder: TProxyForwarder? = null
 
     companion object {
         const val CHANNEL_ID = "proxy_service"
         const val NOTIF_ID = 1001
-        const val ACTION_STOP = "com.proxymanager.STOP_SERVICE"
-        const val ACTION_APPLY = "com.proxymanager.APPLY_CONFIG"
+        const val ACTION_STOP = "com.tegufy.proxymanager.STOP_SERVICE"
+        const val ACTION_APPLY = "com.tegufy.proxymanager.APPLY_CONFIG"
     }
 
     override fun onCreate() {
@@ -69,6 +70,7 @@ class ProxyService : Service() {
                 }
                 ProxyMode.TPROXY -> {
                     iptablesManager.setupTProxy(config.tproxyPort)
+                    startForwarder(config.tproxyPort, globalProxy)
                 }
                 ProxyMode.PER_APP -> {
                     assignments.forEach { assignment ->
@@ -76,6 +78,7 @@ class ProxyService : Service() {
                             iptablesManager.setupAppProxy(assignment.uid, config.tproxyPort)
                         }
                     }
+                    startForwarder(config.tproxyPort, globalProxy)
                 }
                 ProxyMode.DISABLED -> disableProxy()
             }
@@ -87,8 +90,24 @@ class ProxyService : Service() {
     }
 
     private suspend fun disableProxy() {
+        tproxyForwarder?.stop()
+        tproxyForwarder = null
         iptablesManager.clearSystemProxy()
         iptablesManager.teardownTProxy()
+    }
+
+    private fun startForwarder(port: Int, proxy: com.tegufy.proxymanager.data.ProxyEntity?) {
+        tproxyForwarder?.stop()
+        tproxyForwarder = null
+        if (proxy == null) return
+        tproxyForwarder = TProxyForwarder(
+            listenPort   = port,
+            upstreamHost = proxy.host,
+            upstreamPort = proxy.port,
+            username     = proxy.username?.takeIf { it.isNotEmpty() },
+            password     = proxy.password?.takeIf { it.isNotEmpty() },
+            proxyType    = proxy.type.name,
+        ).also { it.start() }
     }
 
     private fun createNotificationChannel() {
@@ -132,6 +151,7 @@ class ProxyService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
+        tproxyForwarder?.stop()
         scope.cancel()
         super.onDestroy()
     }

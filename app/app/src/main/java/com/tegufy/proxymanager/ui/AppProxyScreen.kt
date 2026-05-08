@@ -1,4 +1,4 @@
-package com.proxymanager.ui
+package com.tegufy.proxymanager.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -12,9 +12,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
-import com.proxymanager.data.AppProxyAssignment
-import com.proxymanager.viewmodel.InstalledApp
-import com.proxymanager.viewmodel.ProxyViewModel
+import com.tegufy.proxymanager.data.AppProxyAssignment
+import com.tegufy.proxymanager.viewmodel.InstalledApp
+import com.tegufy.proxymanager.viewmodel.ProxyViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -134,7 +134,7 @@ fun AppProxyItem(
     app: InstalledApp,
     assignment: AppProxyAssignment?,
     proxyName: String?,
-    proxies: List<com.proxymanager.data.ProxyEntity>,
+    proxies: List<com.tegufy.proxymanager.data.ProxyEntity>,
     onAssign: (Long) -> Unit,
     onRemove: () -> Unit
 ) {
@@ -187,7 +187,7 @@ fun AppProxyItem(
 
 @Composable
 fun ProxyPickerDialog(
-    proxies: List<com.proxymanager.data.ProxyEntity>,
+    proxies: List<com.tegufy.proxymanager.data.ProxyEntity>,
     onSelect: (Long) -> Unit,
     onDismiss: () -> Unit
 ) {

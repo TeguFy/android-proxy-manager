@@ -1,4 +1,4 @@
-package com.proxymanager.service
+package com.tegufy.proxymanager.service
 
 import android.content.BroadcastReceiver
 import android.content.Context

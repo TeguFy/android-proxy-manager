@@ -1,7 +1,7 @@
-package com.proxymanager.root
+package com.tegufy.proxymanager.root
 
-import com.proxymanager.data.ProxyEntity
-import com.proxymanager.data.ProxyType
+import com.tegufy.proxymanager.data.ProxyEntity
+import com.tegufy.proxymanager.data.ProxyType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient

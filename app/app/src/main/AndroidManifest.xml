@@ -47,7 +47,7 @@
             </intent-filter>
             <!-- CLI/Intent: open app with proxy config -->
             <intent-filter>
-                <action android:name="com.proxymanager.ACTION_OPEN" />
+                <action android:name="com.tegufy.proxymanager.ACTION_OPEN" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -62,15 +62,15 @@
         <receiver
             android:name=".service.IntentReceiver"
             android:exported="true"
-            android:permission="com.proxymanager.CONTROL">
+            android:permission="com.tegufy.proxymanager.CONTROL">
             <intent-filter>
-                <action android:name="com.proxymanager.SET_GLOBAL_PROXY" />
-                <action android:name="com.proxymanager.CLEAR_GLOBAL_PROXY" />
-                <action android:name="com.proxymanager.SET_APP_PROXY" />
-                <action android:name="com.proxymanager.CLEAR_APP_PROXY" />
-                <action android:name="com.proxymanager.TOGGLE_PROXY" />
-                <action android:name="com.proxymanager.GET_STATUS" />
-                <action android:name="com.proxymanager.RELOAD_CONFIG" />
+                <action android:name="com.tegufy.proxymanager.SET_GLOBAL_PROXY" />
+                <action android:name="com.tegufy.proxymanager.CLEAR_GLOBAL_PROXY" />
+                <action android:name="com.tegufy.proxymanager.SET_APP_PROXY" />
+                <action android:name="com.tegufy.proxymanager.CLEAR_APP_PROXY" />
+                <action android:name="com.tegufy.proxymanager.TOGGLE_PROXY" />
+                <action android:name="com.tegufy.proxymanager.GET_STATUS" />
+                <action android:name="com.tegufy.proxymanager.RELOAD_CONFIG" />
             </intent-filter>
         </receiver>
 
@@ -88,7 +88,7 @@
 
     <!-- Custom permission for CLI control -->
     <permission
-        android:name="com.proxymanager.CONTROL"
+        android:name="com.tegufy.proxymanager.CONTROL"
         android:protectionLevel="signature|privileged" />
 
 </manifest>

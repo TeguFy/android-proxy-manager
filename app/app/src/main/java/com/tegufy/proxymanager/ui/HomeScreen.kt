@@ -1,4 +1,4 @@
-package com.proxymanager.ui
+package com.tegufy.proxymanager.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -20,9 +20,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.proxymanager.data.ProxyEntity
-import com.proxymanager.data.ProxyMode
-import com.proxymanager.viewmodel.ProxyViewModel
+import com.tegufy.proxymanager.data.ProxyEntity
+import com.tegufy.proxymanager.data.ProxyMode
+import com.tegufy.proxymanager.viewmodel.ProxyViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -153,7 +153,7 @@ fun HomeScreen(navController: NavController, viewModel: ProxyViewModel) {
 fun StatusCard(
     isRootAvailable: Boolean,
     isMagiskRunning: Boolean,
-    config: com.proxymanager.data.GlobalConfig,
+    config: com.tegufy.proxymanager.data.GlobalConfig,
     onToggle: () -> Unit
 ) {
     val bgColor by animateColorAsState(
@@ -234,7 +234,7 @@ fun ModeSelector(currentMode: ProxyMode, onModeSelected: (ProxyMode) -> Unit) {
 fun ProxyCard(
     proxy: ProxyEntity,
     isActive: Boolean,
-    testResult: com.proxymanager.root.TestResult?,
+    testResult: com.tegufy.proxymanager.root.TestResult?,
     onSetActive: () -> Unit,
     onTest: () -> Unit,
     onEdit: () -> Unit,

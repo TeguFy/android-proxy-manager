@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace 'com.proxymanager'
+    namespace 'com.tegufy.proxymanager'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.proxymanager"
+        applicationId "com.tegufy.proxymanager"
         minSdk 26
         targetSdk 34
         versionCode 1

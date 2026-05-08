@@ -1,10 +1,10 @@
-package com.proxymanager.di
+package com.tegufy.proxymanager.di
 
 import android.content.Context
 import androidx.room.Room
-import com.proxymanager.data.*
-import com.proxymanager.root.IptablesManager
-import com.proxymanager.root.ProxyTester
+import com.tegufy.proxymanager.data.*
+import com.tegufy.proxymanager.root.IptablesManager
+import com.tegufy.proxymanager.root.ProxyTester
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

@@ -1,4 +1,4 @@
-package com.proxymanager
+package com.tegufy.proxymanager
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -8,8 +8,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
-import com.proxymanager.ui.NavGraph
-import com.proxymanager.ui.theme.ProxyManagerTheme
+import com.tegufy.proxymanager.ui.NavGraph
+import com.tegufy.proxymanager.ui.theme.ProxyManagerTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

@@ -1,11 +1,11 @@
-package com.proxymanager.ui
+package com.tegufy.proxymanager.ui
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.proxymanager.viewmodel.ProxyViewModel
+import com.tegufy.proxymanager.viewmodel.ProxyViewModel
 
 sealed class Screen(val route: String) {
     object Home : Screen("home")

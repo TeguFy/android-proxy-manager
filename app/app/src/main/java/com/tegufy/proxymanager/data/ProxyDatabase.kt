@@ -1,4 +1,4 @@
-package com.proxymanager.data
+package com.tegufy.proxymanager.data
 
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow

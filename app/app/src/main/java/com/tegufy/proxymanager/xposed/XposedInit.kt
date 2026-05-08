@@ -1,4 +1,4 @@
-package com.proxymanager.xposed
+package com.tegufy.proxymanager.xposed
 
 import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.XC_MethodHook
@@ -27,7 +27,7 @@ class XposedInit : IXposedHookLoadPackage {
         val pkg = lpparam.packageName
 
         // Skip system and our own app
-        if (pkg == "com.proxymanager" || pkg == "android") return
+        if (pkg == "com.tegufy.proxymanager" || pkg == "android") return
 
         val config = loadConfig() ?: return
         if (!config.enabled) return

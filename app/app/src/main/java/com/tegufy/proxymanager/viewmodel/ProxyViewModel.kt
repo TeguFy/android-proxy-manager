@@ -1,17 +1,17 @@
-package com.proxymanager.viewmodel
+package com.tegufy.proxymanager.viewmodel
 
 import android.app.Application
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.proxymanager.data.*
-import com.proxymanager.root.IpChecker
-import com.proxymanager.root.IpCheckResult
-import com.proxymanager.root.IptablesManager
-import com.proxymanager.root.ProxyTester
-import com.proxymanager.root.RootCommand
-import com.proxymanager.root.TestResult
+import com.tegufy.proxymanager.data.*
+import com.tegufy.proxymanager.root.IpChecker
+import com.tegufy.proxymanager.root.IpCheckResult
+import com.tegufy.proxymanager.root.IptablesManager
+import com.tegufy.proxymanager.root.ProxyTester
+import com.tegufy.proxymanager.root.RootCommand
+import com.tegufy.proxymanager.root.TestResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -255,7 +255,7 @@ class ProxyViewModel @Inject constructor(
         viewModelScope.launch {
             val pm = getApplication<Application>().packageManager
             val apps = pm.getInstalledApplications(PackageManager.GET_META_DATA)
-                .filter { it.packageName != "com.proxymanager" }
+                .filter { it.packageName != "com.tegufy.proxymanager" }
                 .map { info ->
                     InstalledApp(
                         packageName = info.packageName,

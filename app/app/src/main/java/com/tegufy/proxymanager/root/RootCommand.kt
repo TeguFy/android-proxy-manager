@@ -1,4 +1,4 @@
-package com.proxymanager.root
+package com.tegufy.proxymanager.root
 
 import android.util.Log
 import kotlinx.coroutines.Dispatchers

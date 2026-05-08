@@ -1,4 +1,4 @@
-package com.proxymanager.ui
+package com.tegufy.proxymanager.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -13,8 +13,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import com.proxymanager.data.ProxyType
-import com.proxymanager.viewmodel.ProxyViewModel
+import com.tegufy.proxymanager.data.ProxyType
+import com.tegufy.proxymanager.viewmodel.ProxyViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

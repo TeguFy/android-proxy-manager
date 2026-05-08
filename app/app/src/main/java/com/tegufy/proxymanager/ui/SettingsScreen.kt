@@ -1,4 +1,4 @@
-package com.proxymanager.ui
+package com.tegufy.proxymanager.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
-import com.proxymanager.viewmodel.ProxyViewModel
+import com.tegufy.proxymanager.viewmodel.ProxyViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,12 +75,12 @@ fun SettingsScreen(viewModel: ProxyViewModel, onBack: () -> Unit) {
                     Spacer(Modifier.height(8.dp))
 
                     val commands = listOf(
-                        "Set global proxy" to "adb shell am broadcast -a com.proxymanager.SET_GLOBAL_PROXY --es host \"1.2.3.4\" --ei port 8080",
-                        "Clear global proxy" to "adb shell am broadcast -a com.proxymanager.CLEAR_GLOBAL_PROXY",
-                        "Set app proxy" to "adb shell am broadcast -a com.proxymanager.SET_APP_PROXY --es package \"com.example\" --el proxy_id 1",
-                        "Clear app proxy" to "adb shell am broadcast -a com.proxymanager.CLEAR_APP_PROXY --es package \"com.example\"",
-                        "Toggle proxy" to "adb shell am broadcast -a com.proxymanager.TOGGLE_PROXY",
-                        "Reload config" to "adb shell am broadcast -a com.proxymanager.RELOAD_CONFIG"
+                        "Set global proxy" to "adb shell am broadcast -a com.tegufy.proxymanager.SET_GLOBAL_PROXY --es host \"1.2.3.4\" --ei port 8080",
+                        "Clear global proxy" to "adb shell am broadcast -a com.tegufy.proxymanager.CLEAR_GLOBAL_PROXY",
+                        "Set app proxy" to "adb shell am broadcast -a com.tegufy.proxymanager.SET_APP_PROXY --es package \"com.example\" --el proxy_id 1",
+                        "Clear app proxy" to "adb shell am broadcast -a com.tegufy.proxymanager.CLEAR_APP_PROXY --es package \"com.example\"",
+                        "Toggle proxy" to "adb shell am broadcast -a com.tegufy.proxymanager.TOGGLE_PROXY",
+                        "Reload config" to "adb shell am broadcast -a com.tegufy.proxymanager.RELOAD_CONFIG"
                     )
 
                     commands.forEach { (label, cmd) ->

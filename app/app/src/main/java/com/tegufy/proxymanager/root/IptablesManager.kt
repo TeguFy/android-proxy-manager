@@ -1,11 +1,11 @@
-package com.proxymanager.root
+package com.tegufy.proxymanager.root
 
 import android.util.Log
 import com.google.gson.Gson
-import com.proxymanager.data.AppProxyAssignment
-import com.proxymanager.data.GlobalConfig
-import com.proxymanager.data.ProxyEntity
-import com.proxymanager.data.ProxyMode
+import com.tegufy.proxymanager.data.AppProxyAssignment
+import com.tegufy.proxymanager.data.GlobalConfig
+import com.tegufy.proxymanager.data.ProxyEntity
+import com.tegufy.proxymanager.data.ProxyMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

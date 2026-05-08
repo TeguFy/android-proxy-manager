@@ -1,4 +1,4 @@
-package com.proxymanager
+package com.tegufy.proxymanager
 
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
