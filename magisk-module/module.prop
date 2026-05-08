@@ -1,0 +1,7 @@
+id=proxy-manager
+name=Proxy Manager
+version=v1.0.0
+versionCode=1
+author=ProxyManager
+description=System-wide and per-app proxy management with iptables TPROXY support
+updateJson=

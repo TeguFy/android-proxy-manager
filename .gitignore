@@ -1,0 +1,38 @@
+# Android
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Gradle
+.gradle/
+build/
+app/build/
+**/build/
+local.properties
+*.iml
+
+# Android Studio / IntelliJ
+.idea/
+*.iws
+*.ipr
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystore / secrets
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Magisk module zips
+*.zip
